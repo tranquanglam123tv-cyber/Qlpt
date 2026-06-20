@@ -1,8 +1,6 @@
 # Rental Management System (RMS)
 
-## Smart Rental Room Management Platform
-
-Version: 1.0
+## Smart Rental Property Management Platform
 
 ---
 
@@ -10,32 +8,51 @@ Version: 1.0
 
 ## 1.1 Project Name
 
-## Rental Management System (RMS) 
+**Rental Management System (RMS)**
 
 ---
 
-## 1.2 Project Description
+## 1.2 Project Vision
 
-Rental Management System là hệ thống hỗ trợ chủ nhà trọ quản lý toàn bộ hoạt động cho thuê phòng trên một nền tảng duy nhất.
+Rental Management System là nền tảng quản lý phòng trọ thông minh giúp chủ nhà trọ quản lý toàn bộ hoạt động kinh doanh trên một hệ thống duy nhất.
 
-Hệ thống giúp:
+Hệ thống hỗ trợ:
 
-- Quản lý khu trọ
+- Quản lý nhiều khu trọ
 - Quản lý phòng
-- Quản lý người thuê
+- Quản lý khách thuê
 - Quản lý hợp đồng
-- Theo dõi điện nước
-- Tạo hóa đơn tự động
-- Quản lý thanh toán
-- Theo dõi doanh thu
+- Quản lý điện nước
+- Tự động tạo hóa đơn
+- Theo dõi thanh toán
+- Thống kê doanh thu
 - Xuất hóa đơn PDF
 
 Mục tiêu:
 
-- Giảm sai sót trong quản lý
-- Tự động hóa quy trình tính tiền
-- Tiết kiệm thời gian cho chủ trọ
-- Dễ dàng mở rộng trong tương lai
+- Số hóa quy trình quản lý nhà trọ
+- Giảm sai sót khi tính tiền
+- Tiết kiệm thời gian vận hành
+- Tăng khả năng mở rộng kinh doanh
+
+---
+
+## 1.3 Product Positioning
+
+RMS không chỉ là:
+
+"Ứng dụng ghi chép tiền phòng"
+
+Mà là:
+
+"Nền tảng quản lý tài sản cho thuê (Rental Property Platform)"
+
+Có khả năng phát triển thành:
+
+- SaaS cho chủ nhà trọ
+- SaaS cho ký túc xá
+- SaaS cho căn hộ mini
+- SaaS cho chung cư cho thuê
 
 ---
 
@@ -53,7 +70,7 @@ Mục tiêu:
 
 ---
 
-## Mobile Application
+## Mobile
 
 - Flutter
 - Dart
@@ -72,307 +89,370 @@ Mục tiêu:
 
 ---
 
+## PDF Generation
+
+- OpenPDF
+
+---
+
 ## Version Control
 
 - GitHub
 
 ---
 
-## PDF Generation
-
-- OpenPDF hoặc iText PDF
-
----
-
 # 3. User Roles
 
-## Landlord (Chủ Trọ)
+## Landlord
 
-Quản lý toàn bộ hệ thống:
+Có thể:
 
 - Quản lý khu trọ
 - Quản lý phòng
-- Quản lý người thuê
+- Quản lý khách thuê
 - Quản lý hợp đồng
 - Quản lý điện nước
 - Quản lý hóa đơn
+- Theo dõi doanh thu
 - Quản lý thanh toán
-- Xem báo cáo
 
 ---
 
-# 4. Functional Requirements
+## Tenant (Future)
+
+Có thể:
+
+- Xem hóa đơn
+- Xem lịch sử thanh toán
+- Nhận thông báo
+- Thanh toán online
 
 ---
 
-# Feature 1 - Authentication
+# 4. Core Features
 
-## Register
+## Feature 1 - Authentication
 
-Chủ trọ đăng ký tài khoản
-
-Thông tin:
+### Register
 
 - Email
 - Password
 - Full Name
-- Phone Number
+- Phone
 
----
-
-## Login
-
-Đăng nhập bằng:
-
-- Email
-- Password
-
-Sử dụng:
+### Login
 
 - JWT Authentication
 
----
+### Forgot Password
 
-## Profile
+- Email OTP (Future)
 
-Xem và cập nhật:
+### Profile
 
-- Họ tên
-- Số điện thoại
-- Email
-
----
-
-# Feature 2 - Boarding House Management
-
-Quản lý nhiều khu trọ.
-
-## Chức năng
-
-- Thêm khu trọ
-- Cập nhật khu trọ
-- Xóa khu trọ
-- Xem danh sách khu trọ
-
-## Thông tin
-
-- Tên khu trọ
-- Địa chỉ
-- Mô tả
+- Update Information
+- Change Password
 
 ---
 
-# Feature 3 - Room Management
+## Feature 2 - Boarding House Management
 
-Quản lý phòng trong từng khu trọ.
+### Description
 
-## Chức năng
+Một chủ trọ có thể quản lý nhiều khu trọ.
 
-- Thêm phòng
-- Sửa phòng
-- Xóa phòng
-- Xem danh sách phòng
+### Functions
 
-## Thông tin phòng
+- Create Boarding House
+- Update Boarding House
+- Delete Boarding House
+- View Boarding House
 
-- Tên phòng
-- Giá thuê
-- Diện tích
-- Tiền cọc
-- Số người tối đa
+### Information
 
-## Trạng thái
+- Name
+- Address
+- Description
+
+---
+
+## Feature 3 - Room Management
+
+### Functions
+
+- Create Room
+- Update Room
+- Delete Room
+- Search Room
+
+### Room Information
+
+- Room Code
+- Room Name
+- Rent Price
+- Deposit
+- Area
+- Maximum Occupants
+
+### Room Status
 
 - Available
 - Occupied
 - Maintenance
+- Reserved
+
+### Business Rules
+
+Không thể xóa phòng đang có hợp đồng hiệu lực.
 
 ---
 
-# Feature 4 - Tenant Management
+## Feature 4 - Tenant Management
 
-Quản lý người thuê.
+### Functions
 
-## Chức năng
+- Add Tenant
+- Update Tenant
+- Delete Tenant
+- Search Tenant
 
-- Thêm người thuê
-- Cập nhật thông tin
-- Xóa người thuê
-- Tìm kiếm người thuê
+### Information
 
-## Thông tin
-
-- Họ tên
-- Số điện thoại
+- Full Name
+- Phone
 - CCCD
-- Ngày sinh
-- Địa chỉ
+- Birth Date
+- Permanent Address
+
+### Future
+
+- Upload CCCD Image
+- Face Verification
 
 ---
 
-# Feature 5 - Contract Management
+## Feature 5 - Contract Management
 
-Quản lý hợp đồng thuê.
+### Functions
 
-## Chức năng
+- Create Contract
+- Renew Contract
+- Terminate Contract
+- Contract History
 
-- Tạo hợp đồng
-- Gia hạn hợp đồng
-- Kết thúc hợp đồng
-- Xem lịch sử hợp đồng
+### Contract Information
 
-## Thông tin
+- Room
+- Tenant
+- Start Date
+- End Date
+- Deposit
+- Rent Price
 
-- Người thuê
-- Phòng thuê
-- Ngày bắt đầu
-- Ngày kết thúc
-- Tiền cọc
-- Giá thuê
+### Status
 
-## Trạng thái
-
+- Draft
 - Active
 - Expired
 - Terminated
 
----
+### Business Rules
 
-# Feature 6 - Meter Reading Management
-
-Quản lý điện nước hàng tháng.
-
-## Chức năng
-
-- Nhập chỉ số điện
-- Nhập chỉ số nước
-- Lưu lịch sử
-
-## Thông tin
-
-### Điện
-
-- Chỉ số cũ
-- Chỉ số mới
-- Đơn giá
-
-### Nước
-
-- Chỉ số cũ
-- Chỉ số mới
-- Đơn giá
+Một phòng chỉ được có một hợp đồng Active.
 
 ---
 
-# Feature 7 - Invoice Management
+## Feature 6 - Utility Management
 
-Tự động tạo hóa đơn hàng tháng.
+### Electricity
 
-## Chức năng
+- Old Reading
+- New Reading
+- Unit Price
 
-- Tạo hóa đơn
-- Xem hóa đơn
-- Cập nhật hóa đơn
+### Water
 
-## Thành phần hóa đơn
+- Old Reading
+- New Reading
+- Unit Price
 
-- Tiền phòng
-- Tiền điện
-- Tiền nước
-- Phí dịch vụ khác
+### Calculation
 
-## Trạng thái
+Consumption = New Reading - Old Reading
 
+Lưu lịch sử từng tháng.
+
+---
+
+## Feature 7 - Billing Engine
+
+### Description
+
+Tự động sinh hóa đơn theo tháng.
+
+### Invoice Components
+
+- Room Fee
+- Electricity Fee
+- Water Fee
+- Parking Fee
+- Internet Fee
+- Service Fee
+
+### Invoice Status
+
+- Draft
+- Pending
 - Paid
-- Unpaid
+- Overdue
+
+### Automation
+
+Generate Invoice Monthly
 
 ---
 
-# Feature 8 - Payment Management
+## Feature 8 - Payment Management
 
-Quản lý thanh toán.
+### Functions
 
-## Chức năng
+- Confirm Payment
+- Payment History
+- Invoice Settlement
 
-- Xác nhận thanh toán
-- Lưu lịch sử thanh toán
+### Payment Methods
 
-## Thông tin
+MVP:
 
-- Số tiền
-- Ngày thanh toán
-- Ghi chú
+- Cash
+- Bank Transfer
+
+Future:
+
+- VNPay
+- MoMo
+- ZaloPay
 
 ---
 
-# Feature 9 - Notification Management
+## Feature 9 - Notification System
 
-Thông báo trong hệ thống.
+### Types
 
-## Chức năng
+- New Invoice
+- Contract Expiration
+- Overdue Invoice
+- Payment Confirmation
 
-- Thông báo hóa đơn mới
-- Thông báo chưa thanh toán
-- Thông báo hợp đồng sắp hết hạn
-
-## Trạng thái
+### Status
 
 - Read
 - Unread
 
 ---
 
-# Feature 10 - Dashboard
+## Feature 10 - Dashboard & Analytics
 
-Tổng quan hệ thống.
+### Statistics
 
-## Thống kê
+- Total Rooms
+- Occupied Rooms
+- Empty Rooms
+- Occupancy Rate
+- Monthly Revenue
+- Yearly Revenue
 
-- Tổng số phòng
-- Số phòng đang thuê
-- Số phòng trống
-- Tổng doanh thu
-- Hóa đơn chưa thanh toán
-- Hợp đồng sắp hết hạn
+### Charts
 
----
-
-# Feature 11 - PDF Export
-
-Xuất hóa đơn PDF.
-
-## Chức năng
-
-- Xuất hóa đơn PDF
-- Tải về thiết bị
+- Revenue Trend
+- Occupancy Trend
 
 ---
 
-# 5. Non-Functional Requirements
+## Feature 11 - PDF Export
+
+### Functions
+
+- Export Invoice PDF
+- Export Revenue Report
+- Export Tenant Report
+
+---
+
+## Feature 12 - Audit Log (NEW)
+
+### Description
+
+Theo dõi lịch sử thao tác.
+
+### Log Examples
+
+- Created Room
+- Updated Contract
+- Deleted Tenant
+- Generated Invoice
+
+---
+
+## Feature 13 - Revenue Analytics (NEW)
+
+### Reports
+
+- Monthly Revenue
+- Quarterly Revenue
+- Yearly Revenue
+
+### KPIs
+
+- Occupancy Rate
+- Revenue Growth
+- Outstanding Debt
+
+---
+
+## Feature 14 - Room Lifecycle Management (NEW)
+
+### Lifecycle
+
+Available
+
+↓
+
+Reserved
+
+↓
+
+Occupied
+
+↓
+
+Maintenance
+
+↓
+
+Available
+
+---
+
+# 5. Non Functional Requirements
 
 ## Performance
 
-- API Response < 2 giây
-
----
+API Response < 2 seconds
 
 ## Security
 
-- JWT Authentication
-- Password Hashing
+- JWT
+- BCrypt
 - HTTPS
-
----
 
 ## Reliability
 
-- Hệ thống hoạt động ổn định
-
----
+99% uptime
 
 ## Scalability
 
-- Có khả năng mở rộng trong tương lai
+SaaS Ready
 
 ---
 
@@ -386,30 +466,25 @@ Xuất hóa đơn PDF.
 - full_name
 - phone
 
----
-
 ## BoardingHouse
 
 - id
+- owner_id
 - name
 - address
 - description
-- owner_id
-
----
 
 ## Room
 
 - id
 - boarding_house_id
+- room_code
 - room_name
 - rent_price
 - deposit
 - area
 - max_people
 - status
-
----
 
 ## Tenant
 
@@ -420,8 +495,6 @@ Xuất hóa đơn PDF.
 - birth_date
 - address
 
----
-
 ## Contract
 
 - id
@@ -429,11 +502,9 @@ Xuất hóa đơn PDF.
 - tenant_id
 - start_date
 - end_date
-- deposit
 - rent_price
+- deposit
 - status
-
----
 
 ## MeterReading
 
@@ -455,39 +526,35 @@ Xuất hóa đơn PDF.
 
 - water_price
 
----
-
 ## Invoice
 
 - id
 
 - room_id
 
+- contract_id
+
 - month
 
-- rent_cost
+- room_fee
 
-- electricity_cost
+- electricity_fee
 
-- water_cost
+- water_fee
 
-- other_cost
+- service_fee
 
 - total_amount
 
 - status
-
----
 
 ## Payment
 
 - id
 - invoice_id
 - amount
+- payment_method
 - payment_date
-- note
-
----
 
 ## Notification
 
@@ -497,153 +564,182 @@ Xuất hóa đơn PDF.
 - content
 - is_read
 
+## AuditLog
+
+- id
+- user_id
+- action
+- entity_type
+- entity_id
+- created_at
+
 ---
 
-# 7. REST API Modules
+# 7. Backend Architecture
 
-## Authentication
+## Layered Architecture
+
+Controller
+
+↓
+
+Service
+
+↓
+
+Repository
+
+↓
+
+Database
+
+---
+
+## Package Structure
+
+com.rms
+
+- auth
+- user
+- boardinghouse
+- room
+- tenant
+- contract
+- meter
+- invoice
+- payment
+- notification
+- dashboard
+- common
+
+---
+
+# 8. REST API Modules
 
 /api/auth
 
----
-
-## Boarding House
+/api/users
 
 /api/boarding-houses
 
----
-
-## Room
-
 /api/rooms
-
----
-
-## Tenant
 
 /api/tenants
 
----
-
-## Contract
-
 /api/contracts
-
----
-
-## Meter Reading
 
 /api/meters
 
----
-
-## Invoice
-
 /api/invoices
-
----
-
-## Payment
 
 /api/payments
 
----
-
-## Notification
-
 /api/notifications
-
----
-
-## Dashboard
 
 /api/dashboard
 
----
-
-# 8. Mobile Screens
-
-## Authentication
-
-- Login Screen
-- Register Screen
+/api/reports
 
 ---
 
-## Dashboard
+# 9. MVP Scope
 
-- Dashboard Screen
+## Included
 
----
+- Authentication
+- Boarding House
+- Room Management
+- Tenant Management
+- Contract Management
+- Meter Reading
+- Invoice Generation
+- Payment Tracking
+- Dashboard
+- PDF Export
 
-## Boarding House
+## Excluded
 
-- Boarding House List
-- Create Boarding House
-
----
-
-## Room
-
-- Room List
-- Room Detail
-- Create Room
-
----
-
-## Tenant
-
-- Tenant List
-- Tenant Detail
+- Tenant App
+- Online Payment
+- SMS Notification
+- AI Prediction
 
 ---
 
-## Contract
+# 10. Future Enhancements
 
-- Contract List
-- Contract Detail
+## Tenant Mobile App
 
----
+## Online Payment Gateway
 
-## Meter Reading
+## QR Payment
 
-- Meter Reading List
-- Add Meter Reading
+## OCR Meter Reading
 
----
+## Multi-Landlord SaaS
 
-## Invoice
+## Cloud Storage
 
-- Invoice List
-- Invoice Detail
+Lưu trữ:
 
----
-
-## Payment
-
-- Payment List
+- Hợp đồng PDF
+- CCCD
+- Hình ảnh phòng
 
 ---
 
-## Profile
+## Maintenance Management
 
-- User Profile
+Quản lý yêu cầu sửa chữa phòng.
 
 ---
 
-# 9. 70-Day Development Roadmap
+## Booking System
 
-## Phase 1 (Day 1 - Day 10)
+Đặt phòng trực tuyến.
 
-### Project Foundation
+---
 
-Tasks:
+## Tenant Rating System
 
-- Setup Spring Boot Project
-- Setup MySQL
-- Setup Flutter Project
+Đánh giá lịch sử thuê của người thuê.
+
+---
+
+## Expense Management
+
+Quản lý:
+
+- Chi phí sửa chữa
+- Điện chung
+- Nước chung
+- Internet
+
+---
+
+## Revenue & Expense Reports
+
+- Theo tháng
+- Theo quý
+- Theo năm
+
+---
+
+# 11. 70-Day Development Roadmap
+
+## Phase 1 (Day 1-10)
+
+### Foundation
+
 - Setup GitHub
-- Setup JWT Authentication
+- Setup Spring Boot
+- Setup Flutter
+- Setup MySQL
+- JWT Authentication
+- User Profile
+- Global Exception Handler
+- Response Wrapper
+- Logging
 
 Deliverable:
 
@@ -651,47 +747,44 @@ Authentication Module
 
 ---
 
-## Phase 2 (Day 11 - Day 20)
+## Phase 2 (Day 11-18)
 
-### Boarding House Management
-
-Tasks:
+### Boarding House Module
 
 - CRUD Boarding House
-- API Testing
-- Flutter UI
+- Validation
+- Search API
+- Pagination
+- Flutter Screens
 
 Deliverable:
 
-Boarding House Module
+Boarding House Management
 
 ---
 
-## Phase 3 (Day 21 - Day 30)
+## Phase 3 (Day 19-28)
 
-### Room Management
+### Room Module
 
-Tasks:
-
-- Room CRUD
-- Room Status Management
-- Flutter UI
+- CRUD Room
+- Room Status
+- Search Room
+- Filter Room
 
 Deliverable:
 
-Room Module
+Room Management
 
 ---
 
-## Phase 4 (Day 31 - Day 40)
+## Phase 4 (Day 29-38)
 
-### Tenant + Contract
+### Tenant Module
 
-Tasks:
-
-- Tenant CRUD
-- Contract CRUD
-- Room Assignment
+- CRUD Tenant
+- Search Tenant
+- Tenant History
 
 Deliverable:
 
@@ -699,79 +792,71 @@ Tenant Management
 
 ---
 
-## Phase 5 (Day 41 - Day 50)
+## Phase 5 (Day 39-48)
 
-### Meter Reading
+### Contract Module
 
-Tasks:
-
-- Electricity Management
-- Water Management
-- Consumption Calculation
+- Create Contract
+- Renew Contract
+- Terminate Contract
+- Room Assignment
 
 Deliverable:
 
-Meter Reading Module
+Contract Management
 
 ---
 
-## Phase 6 (Day 51 - Day 58)
+## Phase 6 (Day 49-56)
 
-### Invoice System
+### Utility Module
 
-Tasks:
+- Electricity Reading
+- Water Reading
+- Monthly Calculation
 
-- Invoice Generation
+Deliverable:
+
+Meter Reading System
+
+---
+
+## Phase 7 (Day 57-63)
+
+### Billing Module
+
+- Invoice Generator
 - Invoice Calculation
-- Invoice Listing
+- Invoice Status
 
 Deliverable:
 
-Billing Module
+Billing Engine
 
 ---
 
-## Phase 7 (Day 59 - Day 64)
+## Phase 8 (Day 64-67)
 
-### Payment System
-
-Tasks:
+### Payment Module
 
 - Payment Tracking
 - Payment History
-- Invoice Status Update
 
 Deliverable:
 
-Payment Module
+Payment System
 
 ---
 
-## Phase 8 (Day 65 - Day 67)
-
-### Dashboard
-
-Tasks:
-
-- Revenue Statistics
-- Occupancy Statistics
-
-Deliverable:
-
-Dashboard Module
-
----
-
-## Phase 9 (Day 68 - Day 70)
+## Phase 9 (Day 68-70)
 
 ### Finalization
 
-Tasks:
-
+- Dashboard
 - PDF Export
 - Bug Fix
-- UI Improvement
-- Final Testing
+- Testing
+- Deployment
 
 Deliverable:
 
@@ -779,38 +864,50 @@ Production MVP
 
 ---
 
-# 10. Success Metrics
+# 12. Success Metrics
 
 ## Business Metrics
 
-- Giảm thời gian quản lý phòng trọ
-- Tự động hóa tính hóa đơn
-- Giảm sai sót trong tính tiền
-
----
+- Giảm 70% thời gian quản lý
+- Giảm 90% lỗi tính hóa đơn
 
 ## System Metrics
 
-- API Success Rate > 99%
-- Response Time < 2s
+- API Success > 99%
+- Response < 2s
 
 ---
 
 # Conclusion
 
-Rental Management System là hệ thống quản lý phòng trọ giúp:
+Rental Management System là nền tảng quản lý phòng trọ hiện đại giúp:
 
-- Quản lý tập trung
-- Tự động tính hóa đơn
+- Quản lý tập trung nhiều khu trọ
+- Tự động hóa quy trình tính tiền
+- Theo dõi điện nước
+- Quản lý hợp đồng
 - Quản lý thanh toán
-- Theo dõi doanh thu
+- Phân tích doanh thu
+- Xuất báo cáo và hóa đơn PDF
 
-Hệ thống được xây dựng theo kiến trúc Client - Server sử dụng:
+Hệ thống được xây dựng theo kiến trúc:
 
-- Flutter Mobile Application
-- Spring Boot REST API
-- MySQL Database
+Flutter Mobile Application
 
-và có thể mở rộng thành sản phẩm thực tế trong tương lai.
+↓
 
+Spring Boot REST API
+
+↓
+
+MySQL Database
+
+Rental Management System hướng tới mục tiêu trở thành nền tảng quản lý cho thuê chuyên nghiệp có thể triển khai thực tế cho:
+
+- Nhà trọ
+- Ký túc xá
+- Căn hộ mini
+- Chung cư cho thuê
+
+và có khả năng phát triển thành mô hình SaaS trong tương lai.
 Lưu ý: Sau khi đọc xong dự án này bạn đừng sửa trực tiếp code mà hãy cung cấp đầy đủ, chi tiết code mẫu để tôi code theo, mục tiêu là để tôi học hỏi từ từ theo thời gian, chứ không phải là copy mù quáng.
